@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create New Post</title>
+  <style>
+    :root{ --bg:#f6f7fb; --card:#ffffff; --accent:#3b82f6; --muted:#6b7280; --radius:12px }
+    *{box-sizing:border-box}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      background:var(--bg); margin:0; padding:32px; color:#111827
+    }
+    .container{max-width:900px; margin:0 auto}
+    .card{background:var(--card); border-radius:var(--radius); padding:28px; box-shadow:0 6px 24px rgba(17,24,39,0.06)}
+
+    h1{margin:0 0 12px 0; font-size:1.5rem}
+    p.lead{margin:0 0 20px 0; color:var(--muted)}
+
+    form .field{display:flex; flex-direction:column; gap:8px; margin-bottom:18px}
+    label{font-weight:600; font-size:0.9rem}
+    input[type="text"], textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid #e6e9ef;
+      font-size:1rem; resize:vertical; min-height:44px;
+      background:linear-gradient(180deg, #fff, #fbfdff)
+    }
+
+    .actions{display:flex; gap:10px; margin-top:14px}
+    .btn{padding:10px 16px; border-radius:10px; border:0; cursor:pointer; font-weight:600}
+    .btn.primary{background:var(--accent); color:white}
+    .btn.ghost{background:transparent; color:var(--muted); border:1px solid #e6e9ef}
+
+    @media (max-width:640px){ body{padding:18px} }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card" data-aos="fade-up">
+      <h1>Buat Post Baru</h1>
+      <p class="lead">Isi judul, overview, dan konten blog kamu di sini.</p>
+
+      <form id="blogForm">
+        <div class="field">
+          <label for="title">Judul</label>
+          <input id="title" name="title" type="text"
+                 placeholder="Contoh: Perjalanan Belajar Node.js"
+                 required maxlength="120" />
+        </div>
+
+        <div class="field">
+          <label for="overview">Overview</label>
+          <input id="overview" name="overview" type="text"
+                 placeholder="Ringkasan singkat postingan" required maxlength="200" />
+        </div>
+
+        <div class="field">
+          <label for="content">Isi Blog</label>
+          <textarea id="content" name="content" placeholder="Tulis isi postinganmu di sini..." rows="10" required></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Publish</button>
+          <button type="reset" class="btn ghost">Bersihkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('blogForm').addEventListener('submit', async (e)=>{
+      e.preventDefault(); 
+
+      let res = await fetch('http://localhost:3000/form', {
+        method : 'POST',
+        headers : {
+          'Content-Type' : 'application/json'
+        },
+        body : JSON.stringify({
+          judul   : document.getElementById('title').value,
+          overview: document.getElementById('overview').value,
+          content : document.getElementById('content').value
+        })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    });
+  </script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800, 
+      once: true    
+    });
+  </script>
+</body>
+</html>

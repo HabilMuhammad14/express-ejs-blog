@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Judul Blog</title>
+  <link rel="stylesheet" href="blog.css">
+
+  <!-- Tambahkan AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --accent:#3b82f6;
+      --radius:12px;
+      --max-width:800px;
+    }
+
+    * { box-sizing: border-box; }
+    html,body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: var(--text);
+    }
+
+    /* header back link */
+    .header {
+      background: var(--card);
+      border-bottom: 1px solid rgba(16,24,40,0.05);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .back {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* detail blog */
+    .blog-detail {
+      background: var(--card);
+      padding: 32px;
+      margin-top: 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    }
+
+    .blog-title {
+      margin-top: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .blog-content p {
+      line-height: 1.8;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header" data-aos="fade-down">
+    <div class="container">
+      <a href="http://localhost:3000/" class="back">&larr; Kembali ke Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="blog-detail" data-aos="fade-up">
+      <h1 class="blog-title"><%= judul %></h1>
+      <div class="blog-content">
+        <p>
+          <%= content %>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800, 
+      once: true     
+    });
+  </script>
+</body>
+</html>
